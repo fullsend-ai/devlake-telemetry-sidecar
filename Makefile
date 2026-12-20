@@ -4,6 +4,7 @@ IMAGE   ?= quay.io/dprod/devlake-sidecar
 TAG     ?= latest
 GO      := go
 GOFLAGS ?=
+TESTFLAGS ?=
 GOLANGCI_LINT ?= golangci-lint
 
 METRICS_PORT ?= 9090
@@ -14,7 +15,7 @@ build: ## Build the exporter binary
 	$(GO) build $(GOFLAGS) -buildvcs=false -o $(BINARY) ./cmd/devlake-telemetry-sidecar/
 
 test: ## Run all tests
-	$(GO) test ./... -race -count=1
+	$(GO) test ./... -race -count=1 $(TESTFLAGS)
 
 vet: ## Run go vet
 	$(GO) vet ./...
